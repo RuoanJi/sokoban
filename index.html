@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sokoban 推箱子</title>
+  <meta name="description" content="A free Sokoban (推箱子) puzzle game with 150 original levels, for desktop and mobile.">
+  <meta name="theme-color" content="#d5e0d9">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-world="white">
+  <main id="home" hidden>
+    <div class="masthead">
+      <div class="scene" aria-hidden="true"><canvas id="scene"></canvas></div>
+      <h1><span lang="zh-Hans">推箱子</span> <small lang="en">Sokoban</small></h1>
+      <p id="intro"></p>
+      <a id="continue" class="primary" href="#white-1"></a>
+      <div class="settings">
+        <span id="progress"></span>
+        <button type="button" class="soundToggle"></button>
+        <button type="button" id="lang" data-t="other"></button>
+        <a id="source" data-t="source" hidden></a>
+      </div>
+    </div>
+    <div id="worlds"></div>
+  </main>
+
+  <main id="game" hidden>
+    <header class="bar">
+      <a class="icon" href="#" data-label="levels"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></a>
+      <div class="title">
+        <a class="icon" id="prev" data-label="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <h1 id="name"></h1>
+        <a class="icon" id="next" data-label="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+      <button type="button" class="icon soundToggle" data-label="sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="mute" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+    </header>
+    <dl class="stats">
+      <div><dt data-t="pushes"></dt><dd id="pushes">0</dd></div>
+      <div><dt data-t="target"></dt><dd id="par">0</dd></div>
+      <div><dt data-t="moves"></dt><dd id="moves">0</dd></div>
+    </dl>
+    <div id="stage"><canvas id="board" role="img"></canvas></div>
+    <div class="notes">
+      <p id="toast" role="status"></p>
+      <p id="help"></p>
+    </div>
+    <div id="pad" hidden>
+      <button type="button" data-dir="u" data-label="up"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+      <button type="button" data-dir="l" data-label="left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" data-dir="d" data-label="down"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+      <button type="button" data-dir="r" data-label="right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="tools">
+      <button type="button" id="undo"><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5 5 0 010 10h-3"/></svg><span data-t="undo"></span></button>
+      <button type="button" id="redo"><svg viewBox="0 0 24 24"><path d="M15 5l5 5-5 5M20 10H10a5 5 0 000 10h3"/></svg><span data-t="redo"></span></button>
+      <button type="button" id="restart"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2-5M18 3v5h-5"/></svg><span data-t="restart"></span></button>
+      <button type="button" id="hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-3-3-4-3-8a6 6 0 0112 0c0 4-3 5-3 8zM10 21h4"/></svg><span data-t="hint"></span></button>
+      <button type="button" id="padToggle"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span data-t="pad"></span></button>
+    </div>
+    <section id="result" aria-labelledby="verdict" hidden>
+      <div id="resultLeaves" class="leaves" aria-hidden="true"></div>
+      <h2 id="verdict"></h2>
+      <p id="score"></p>
+      <div class="actions">
+        <a id="onward" class="primary"></a>
+        <button type="button" id="again" data-t="again"></button>
+      </div>
+    </section>
+  </main>
+  <noscript>This game needs JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
